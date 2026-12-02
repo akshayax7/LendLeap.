@@ -61,8 +61,26 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
   if (booksData) setBooks(booksData);
   if (ledgerData) setLedger(ledgerData);
 };
+const refreshLibrary = async () => {
+  // Fetch live books from Supabase
+  const { data: liveBooks } = await supabase
+    .from('books')
+    .select('*')
+    .order('created_at', { ascending: false });
 
-  useEffect(() => { fetchAllData(); }, [])
+  // Fetch live borrow/return history joined with book titles & user names
+  const { data: liveLedger } = await supabase
+    .from('transactions')
+    .select('*, books(title), users(name, phone)')
+    .order('borrowed_at', { ascending: false });
+
+  if (liveBooks) setBooks(liveBooks);
+  if (liveLedger) setLedger(liveLedger);
+};
+
+useEffect(() => {
+  refreshLibrary();
+}, []);
 
   const findBook = useCallback(
     (id: string) => {
@@ -107,7 +125,7 @@ export function LibraryProvider({ children }: { children: React.ReactNode }) {
     },
     [books, members],
   )
-
+   
   const returnBook = useCallback(
     (bookId: string) => {
       const loan = ledger.find((entry) => entry.bookId === bookId && !entry.returnedOn)
