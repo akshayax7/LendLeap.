@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --color-textbook: var(--textbook);
+  --color-textbook-soft: var(--textbook-soft);
+  --color-available: var(--available);
+  --color-available-soft: var(--available-soft);
+  --color-borrowed: var(--borrowed);
+  --color-borrowed-soft: var(--borrowed-soft);
+  --color-overdue: var(--overdue);
+  --color-overdue-soft: var(--overdue-soft);
+}
+
+:root {
+  color-scheme: light;
+  --background: #faf9f6;
+  --foreground: #1c2620;
+  --card: #ffffff;
+  --card-foreground: #1c2620;
+  --popover: #ffffff;
+  --popover-foreground: #1c2620;
+  --primary: #1b4332;
+  --primary-foreground: #fdfcf8;
+  --secondary: #eef2ec;
+  --secondary-foreground: #1b4332;
+  --muted: #f2efe8;
+  --muted-foreground: #5f6a62;
+  --accent: #fdf3e1;
+  --accent-foreground: #7c4a03;
+  --destructive: #be123c;
+  --border: #e7e2d8;
+  --input: #ddd7cb;
+  --ring: #2d6a4f;
+  --textbook: #d97706;
+  --textbook-soft: #fef3c7;
+  --available: #047857;
+  --available-soft: #d1fae5;
+  --borrowed: #b45309;
+  --borrowed-soft: #fef3c7;
+  --overdue: #be123c;
+  --overdue-soft: #ffe4e6;
+  --chart-1: #1b4332;
+  --chart-2: #d97706;
+  --chart-3: #047857;
+  --chart-4: #be123c;
+  --chart-5: #5f6a62;
+  --radius: 0.75rem;
+  --sidebar: #faf9f6;
+  --sidebar-foreground: #1c2620;
+  --sidebar-primary: #1b4332;
+  --sidebar-primary-foreground: #fdfcf8;
+  --sidebar-accent: #eef2ec;
+  --sidebar-accent-foreground: #1b4332;
+  --sidebar-border: #e7e2d8;
+  --sidebar-ring: #2d6a4f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes scan-line {
+  0% { top: 0; opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { top: calc(100% - 4px); opacity: 0.3; }
+}
+
+.animate-scan-line {
+  animation: scan-line 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes bracket-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.94); opacity: 0.7; }
+}
+
+.animate-bracket {
+  animation: bracket-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-line,
+  .animate-bracket {
+    animation: none;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: fixed !important;
+    inset: 0 auto auto 0 !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
